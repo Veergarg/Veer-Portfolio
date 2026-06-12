@@ -1,5 +1,20 @@
 import type { Metadata } from "next";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
+import CustomCursor from "@/components/ui/CustomCursor";
+import InteractiveBackground from "@/components/ui/InteractiveBackground";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Veer | Full-Stack Developer",
@@ -39,8 +54,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={`${inter.variable} ${outfit.variable} scroll-smooth`}>
+      <body className="bg-black text-white antialiased selection:bg-violet-500/30 selection:text-violet-200">
+        <CustomCursor />
+        <InteractiveBackground />
+        <div className="relative z-10 min-h-screen w-full">
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
